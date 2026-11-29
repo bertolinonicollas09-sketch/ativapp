@@ -7,206 +7,125 @@
 <meta name="description" content="Pesquise o aplicativo que você quer ativar, adicione sua playlist e ative a licença pelo WhatsApp.">
 <link rel="icon" href="img/mascote.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0b0d; --card:#17171b; --line:#2a2a31; --tx:#f4f4f6; --mut:#9a9aa6;
-  --green:#00e64d; --yellow:#ffe500; --blue:#2f7df6; --pink:#ff7ab6;
+  --green:#03f04b; --yellow:#fee600; --gray:#d9d9d9; --blue:#2196f3;
+  --promo:linear-gradient(90deg,#004aad 0%,#cb6ce6 100%);
+  --dark:linear-gradient(90deg,#000 0%,#3432cc 100%);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:linear-gradient(135deg,#0b0b0d 0%,#141420 55%,#1b1430 100%) fixed;color:var(--tx);font:16px/1.4 Inter,system-ui,sans-serif;min-height:100vh}
+body{background:#000;color:#fff;font:16px/1.3 Poppins,system-ui,sans-serif}
 a{color:inherit}
-header{position:sticky;top:0;z-index:5;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
-.top{display:flex;align-items:center;gap:14px;padding:14px 0 10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 22px Kalam,cursive;letter-spacing:.5px}
-.brand img{width:42px;height:42px;border-radius:50%;background:#000;border:2px solid var(--green)}
-.brand b{color:var(--green)}
-.top .wa{margin-left:auto;background:var(--green);color:#000;font-weight:800;text-decoration:none;padding:9px 16px;border-radius:8px;white-space:nowrap}
-.search{position:relative;margin:4px 0 12px}
-.search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:#555}
-.search input{width:100%;font:600 18px Inter,sans-serif;padding:16px 48px 16px 54px;border-radius:999px;border:3px solid var(--green);background:#fff;color:#111;outline:none}
-.search input:focus{box-shadow:0 0 0 5px rgba(0,230,77,.25)}
-.search button{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:0;background:#e9e9ee;color:#333;width:30px;height:30px;border-radius:50%;font-size:16px;cursor:pointer;display:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--tx);font:600 14px Inter,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--yellow);color:#000;border-color:var(--yellow)}
-.count{color:var(--mut);font-size:14px;margin:18px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;padding-bottom:40px}
-.app{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.logo{flex:none;width:74px;height:74px;border-radius:12px;overflow:hidden;background:#000;display:grid;place-items:center}
-.logo img{width:100%;height:100%;object-fit:cover}
-.logo span{font:700 28px Kalam,cursive;color:#fff}
-.info{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
-.name{background:var(--yellow);color:#000;font-weight:800;text-decoration:underline;text-align:center;padding:3px 8px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.name mark{background:#00e64d66;color:inherit}
-.fam{font-size:12px;color:var(--mut)}
-.row{display:flex;gap:6px;align-items:center;margin-top:auto}
-.price{background:var(--pink);color:#000;font-weight:800;font-size:13px;padding:3px 7px;border-radius:4px;white-space:nowrap}
-.btn{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:13px;padding:7px 6px;border-radius:6px;white-space:nowrap}
-.btn.pl{background:#dedede;color:#111}
-.btn.pl::before{content:"»» ";color:#ff5a1f}
-.btn.at{background:var(--green);color:#000}
-.empty{display:none;text-align:center;padding:50px 10px;color:var(--mut)}
-.empty a{display:inline-block;margin-top:14px;background:var(--green);color:#000;font-weight:800;text-decoration:none;padding:12px 20px;border-radius:10px}
-footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:20px 16px 30px}
-@media (max-width:520px){.top .wa{padding:8px 12px;font-size:14px}.brand span{display:none}.grid{grid-template-columns:1fr}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+
+/* topo — a mesma arte do site */
+.topo{position:relative;display:block;background:linear-gradient(90deg,#000,#737373)}
+.topo img{display:block;width:100%;max-width:1366px;margin:0 auto}
+.topo a{position:absolute;display:block}
+.faixa{background:#000;text-align:center;padding:22px 16px;font:700 clamp(13px,2.2vw,22px)/1.6 Kalam,cursive;font-style:italic;letter-spacing:.06em;text-transform:uppercase}
+.faixa a{text-decoration:underline}
+
+/* barra de pesquisa */
+.busca{position:sticky;top:0;z-index:5;background:#000;padding:14px 0 16px;border-bottom:1px solid #222}
+.bar{display:flex;align-items:center;gap:10px;background:#fff;border:4px solid var(--green);border-radius:999px;padding:6px 6px 6px 18px}
+.bar svg{flex:none;width:26px;height:26px;color:#555}
+.bar input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 20px Poppins,sans-serif;color:#222}
+.bar input::placeholder{color:#888}
+.bar input::-webkit-search-cancel-button{display:none}
+.bar button{flex:none;border:0;border-radius:999px;background:var(--green);color:#000;font:800 17px Poppins,sans-serif;padding:11px 22px;cursor:pointer}
+.bar .x{background:#eee;color:#555;padding:8px 12px;font-size:15px;display:none}
+.count{font:700 15px Poppins,sans-serif;color:#bbb;margin:10px 4px 0;min-height:20px}
+
+/* seções iguais às do site */
+section.sec{padding:34px 0 40px;position:relative;overflow:hidden}
+section.promo{background:var(--promo)}
+section.dark{background:var(--dark)}
+.bf{position:absolute;font:700 clamp(40px,7vw,80px)/1 Kalam,cursive;color:#fff;transform:rotate(-28deg);opacity:.95;pointer-events:none;white-space:nowrap;letter-spacing:.05em}
+.head{position:relative;display:flex;align-items:center;gap:14px;background:#000;border-radius:10px;padding:16px 22px;margin-bottom:34px}
+.head h2{margin:0;flex:1;font:700 clamp(17px,2.6vw,27px)/1.1 Kalam,cursive;font-style:italic;letter-spacing:.05em;text-transform:uppercase}
+.head h2 b{color:var(--green);font-weight:700}
+.head .chev{width:34px;height:34px;color:var(--blue);flex:none}
+.head .at{flex:none;background:var(--green);color:#000;font:700 clamp(14px,2vw,22px) Poppins,sans-serif;text-decoration:underline;padding:6px 22px;border-radius:4px}
+.grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px 70px}
+.card{display:grid;grid-template-columns:113px 1fr;grid-template-rows:auto auto;column-gap:22px;row-gap:12px}
+.lg{width:113px;height:113px;border-radius:22px;overflow:hidden;background:#000}
+.lg img{width:100%;height:100%;object-fit:cover;display:block}
+.info{display:flex;flex-direction:column;gap:12px;padding-top:6px}
+.tag{display:block;background:var(--yellow);color:#000;text-align:center;font:700 22px/1.4 Poppins,sans-serif;text-decoration:underline;padding:2px 10px;border-radius:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tag mark{background:#03f04b88;color:inherit;border-radius:3px}
+.pl{display:flex;align-items:center;gap:12px;background:var(--gray);color:#000;font:700 22px/1.4 Poppins,sans-serif;text-decoration:none;padding:2px 10px;border-radius:3px;white-space:nowrap}
+.pl svg{width:30px;height:20px;flex:none}
+.pl span{flex:1;text-align:center}
+.pl.off{opacity:.55;pointer-events:none}
+.price{width:113px;text-align:center;background:linear-gradient(90deg,#ff66c4,#ffde59);color:#000;font:700 17px/1.6 Poppins,sans-serif;border-radius:3px;min-height:27px}
+.empty{display:none;text-align:center;padding:60px 16px;background:var(--dark)}
+.empty p{font:700 22px Kalam,cursive;font-style:italic;text-transform:uppercase;letter-spacing:.05em;margin:0 0 18px}
+.empty a{display:inline-block;background:var(--green);color:#000;font:800 18px Poppins,sans-serif;text-decoration:underline;padding:10px 24px;border-radius:4px}
+footer{background:#fff;color:#000;text-align:center;font:700 clamp(12px,1.6vw,18px)/1.5 Poppins,sans-serif;padding:26px 16px}
+footer small{display:block;font-weight:600;margin-top:8px}
+
+@media (max-width:820px){
+  .grid{grid-template-columns:1fr;gap:28px}
+  .head{flex-wrap:wrap;padding:12px 16px}
+  .head .chev{display:none}
+}
+@media (max-width:420px){
+  .card{grid-template-columns:92px 1fr;column-gap:14px}
+  .lg{width:92px;height:92px;border-radius:18px}
+  .price{width:92px;font-size:15px}
+  .tag,.pl{font-size:18px}
+  .bar input{font-size:17px}
+  .bar button{padding:10px 14px;font-size:15px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="./"><img src="img/mascote.png" alt=""><span>ATIV<b>APP</b></span></a>
-      <a class="wa" href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
-      <input id="q" type="search" placeholder="Pesquisar app… ex: ibo, smarters, quick" autocomplete="off" aria-label="Pesquisar app">
-      <button id="clear" aria-label="Limpar">✕</button>
-    </div>
-    <div class="chips" id="chips"></div>
-  </div>
-</header>
 
-<main class="wrap">
-  <div class="count" id="count"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty">
-    <div>Não achamos esse app na lista.</div>
-    <div>Ativamos diversos outros aplicativos — chama no WhatsApp!</div>
-    <a id="emptyWa" href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener">Perguntar no WhatsApp</a>
+<header class="topo">
+  <img src="img/site/topo.jpg" alt="AtivApp — Ativamos licença de apps · WhatsApp 22 99713-6633">
+  <a href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener" aria-label="WhatsApp" style="left:19.5%;top:40%;width:18%;height:32%"></a>
+  <a href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener" aria-label="Ativar licença" style="left:60.8%;top:43%;width:24.2%;height:20%"></a>
+</header>
+<div class="faixa"><a href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener">- ativamos diversos outros aplicativos,<br>verifique no whatsapp se temos o aplicativo que deseja ativar -</a></div>
+
+<div class="busca">
+  <div class="wrap">
+    <form class="bar" id="form" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <input id="q" type="search" placeholder="Pesquisar app..." autocomplete="off" aria-label="Pesquisar app">
+      <button type="button" class="x" id="clear" aria-label="Limpar">✕</button>
+      <button type="submit">PESQUISAR</button>
+    </form>
+    <div class="count" id="count"></div>
   </div>
-</main>
+</div>
+
+<main id="list"></main>
+<div class="empty" id="empty">
+  <p>Não achamos esse app na lista.<br>Ativamos diversos outros aplicativos!</p>
+  <a id="emptyWa" href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener">perguntar no whatsapp</a>
+</div>
 
 <footer>
-  Não vendemos conteúdo IPTV. A ativação de licença é apenas um desbloqueio no aplicativo; os aplicativos são players reprodutores de mídia e não contêm canais.<br>
-  ativapps.oficial@gmail.com
+  - Não vendemos conteúdo iptv, A ativação de licença é apenas um desbloqueio no aplicativo . . .<br>
+  Os aplicativos são apenas player´s reprodutores de midia e não contém canais !
+  <small>e-mail ativapps.oficial@gmail.com</small>
 </footer>
 
 <script>
-/* =====================================================================
-   LISTA DE APPS — "Nome | link do add playlist | preço | logo"
-   (link vazio = sem página de playlist; logo opcional, arquivo em img/)
-   ===================================================================== */
+/* Apps do site (família, nome, preço, link do add playlist, logo em img/site/) */
 const WHATS_NUM = '5522997136633';
-const APPS = {
-  'Destaques do mês': `
-    Assist Plus|https://smartcpp.com/#/upload-playlist|12,00|assist.png
-    Box Player|https://boxplayer.io/#/upload-playlist|12,00|box.jpg
-    Magic Player|https://magicplayerclientes.com/#/upload-playlist|12,00|magic.jpg
-    Miro Player|https://miroplayer.com/#/playlist|8,00|miro.jpg
-    Ora Player|https://oraplayer.eu/Authentication|8,00|ora.jpg
-    OS Player|https://osplayer.com/#/playlist|8,00|os.png
-    PlaySim|https://appplaysim.com/#/upload-playlist|12,00|playsim.png
-    Vizzion Play|https://vizzionplay.app/upload-playlist|12,00|vizzion.png
-    Vu Player Pro|https://vuproplayer.com/pt-BR/login?type=list||vupro.jpg
-    Hot Player|https://hotplayer.app/upload|19,00|hot.jpg`,
-  'Diversos': `
-    9xtream 4k|https://9xtream4k.com/manage/|12,00|9xtream.jpg
-    Bay TV|https://cms.bayip.tv/my-tv?mac=|12,00|baytv.png
-    Brasil IPTV|https://brasiliptv.me/#/upload-playlist|12,00|brasil.png
-    Cap Player|https://capplayer.com/login|12,00|cap.jpg
-    Clouddy|https://console.clouddy.online/user/auth/login|20,00|clouddy.png
-    Core Player|https://coreplayer.io/#/upload-playlist|12,00|core.jpg
-    CR7 Player|https://cr7player.com/device/login|12,00|cr7.png
-    Dream TV|https://dreamtv.life/#/upload-playlist|12,00|dreamtv.jpg
-    Duplecast|https://duplecast.com/plugin/duplecast/device_login|20,00|duplecast.png
-    Easy Player|https://easyplayer.io/#/upload-playlist|12,00|easy.jpg
-    Enzo Player|https://enzoplayer.com/login|12,00|enzo.jpg
-    Epic Play|https://epic-play.cc/upload-playlist|12,00|epic.jpg
-    Flix Pro|https://www.flixproplayer.com/pt-Br/playlists?type=list|12,00|flixpro.png
-    Foco X Play|https://appacesso.com/#/upload-playlist|12,00|focox.jpg
-    Fun Play|https://funplays.app/#/upload-playlist|12,00|fun.png
-    Galax Play|https://smartcpp.com/#/upload-playlist|12,00|galax.jpg
-    HD Player|https://hdplayer.live/#/upload-playlist|12,00|hd.jpg
-    HQ Player|https://hqplayertv.com/device/login|12,00|hq.jpg
-    IB Player Pro|https://iboplayer.pro/manage-playlists/login/?callback_url=%2Fmanage-playlists%2Flist|12,00|ibplayer.jpg
-    IBO App|https://ibo-app.com/device/login|12,00|ibo.jpg
-    IBO VPN|https://iptviboplayer.com/device/login|12,00|ibovpn.jpg
-    IBO Smarters|https://ibosmartersplayer.com/playlist|12,00|ibosmarters.png
-    Lazer Play|https://appacesso.com/#/upload-playlist|12,00|lazer.png
-    Lumina|https://luminaplayer.com/#/upload-playlist|12,00|lumina.jpg
-    Messi TV|https://messitvplayer.com/device/login|12,00|messi.jpg
-    Orion Play|https://orionplay.pro/#/upload-playlist|12,00|orion.jpg
-    Power Play|https://powerplaypro.cc/upload-playlist|12,00|power.jpg
-    Prime IPTV|https://primeiptv.live/#/upload-playlist|12,00|prime.png
-    Rivolut|https://rivolutplayer.com/login|12,00|rivolut.jpg
-    RV Player|https://rivolutplayer.com/login|12,00|rv.jpg
-    See Play|https://seeplay.live/#/upload-playlist|12,00|see.jpg
-    SET IPTV|https://setsysteme.com/set.app|29,00|set.png
-    Shamel TV|https://shamel.tv|12,00|shamel.png
-    SmartOne|https://smartone-iptv.com/plugin/smart_one/main_generate|20,00|smartone.png
-    Ultra Player|https://ultraplayer.net/#/upload-playlist|12,00|ultra.png
-    Vivo Player|https://vivo-player.com/playlists|12,00|vivo.jpg`,
-  'Família Ibosol': `
-    ABE Player|https://abeplayertv.com/login|12,00
-    All Player|https://iptvallplayer.com/login|12,00
-    Bob Player|https://bobplayer.com/login|12,00
-    Bob Premium|https://bobtvpremium.com/device/login|12,00
-    Bob Pro|https://bobprotv.com/mylist|12,00
-    Duplex TV|https://duplex24.com/mylist|12,00
-    Family 4K|https://family4kplayer.com/mylist|12,00
-    FlixNet|https://flixnettv.com/login|12,00
-    Hush Player|https://hushplayer.com/mylist|12,00
-    IBO|https://iboiptv.com/device/login|12,00
-    IBO Pro|https://iboiptv.com/device/login|12,00
-    IBO STB|https://ibostb.com/login|12,00
-    IBOSS|https://ibossiptv.com/mylist|12,00
-    Ibosol|https://ibosol.org/mylist|12,00
-    IBOX|https://iboxxiptv.com/login|12,00
-    King 4K|https://king4kplayer.com/mylist|12,00
-    KTN Player|https://ktnplayer.com/login|12,00
-    MAC Player|https://mactvplayer.com/login|12,00
-    SmartOne Pro|https://www.smartonepro.com/device/login|12,00
-    Virginia|https://virginia-player.com/device/login|12,00`,
-  'Família Quick': `
-    Big Player|https://bigplayer.life/#/upload-playlist|12,00
-    Fenix|https://meta-player.app|12,00
-    GTV|https://gtvplayer.app/upload|12,00
-    Hero|https://quickplayer.app/#/login|12,00
-    Ninja|https://meta-player.app|12,00
-    Ninja Pro|https://quickplayer.app/#/login|12,00
-    QPlay|https://quickplayer.app/#/login|12,00
-    Quick Player|https://quickplayer.app/#/login|12,00
-    Quick Plus|https://quickplayer.life/upload|12,00
-    Quick Pro|https://quickpro.life/#/upload-playlist|12,00`,
-  'Família Multi': `
-    EGO|https://app.egoiptv.com|12,00
-    Flixtra|https://flixtraplayer.com/#/upload-playlist|12,00
-    HD Media|https://hdmediaplayer.org/pt-br/upload-playlist|12,00
-    IBO Premium|https://ibopremium.com/pt-br/upload-playlist|12,00
-    IPTV 4K|https://iptv-4k.live/pt-br/upload-playlist|12,00
-    IPTV Duplex|https://iptvduplex.com/pt-br/upload-playlist|12,00
-    IPTV OTT|https://simpletv.live/pt-br/upload-playlist|12,00
-    IPTV Play|https://tiviplayer.io/pt-br/upload-playlist|12,00
-    IPTV Player|https://i-player.live/pt-br/upload-playlist|12,00
-    IPTV Player io|https://iptvplayer.io/pt-br/upload-playlist|12,00
-    IPTV Plus|https://iptvpluseplayer.live/pt-br/upload-playlist|12,00
-    IPTV Pro|https://iptvproplayer.live/pt-br/upload-playlist|12,00
-    IPTV Star|https://iptv-star.live/pt-br/upload-playlist|12,00
-    IPTV Stream|https://tiviplayer.io/pt-br/upload-playlist|12,00
-    IPTV Xtream|https://x-players.app/#/home|12,00
-    OTT Plus|https://ottplus.app/pt-br/upload-playlist|12,00
-    Pro Player|https://pro-player.live/pt-br/upload-playlist|12,00
-    Scandic|https://sciptv.eu/#/upload-playlist|12,00
-    Smart IPTV Player|https://smart-iptv-player.com/pt-br/upload-playlist|12,00
-    Smart Play|https://smart-play.cc/pt-br/upload-playlist|12,00
-    Stream Xtream|https://streamxtream.com|12,00
-    Top IPTV Smarters|https://topiptvsmarts.com/pt-br/upload-playlist|12,00
-    TVIP|https://tvipplayer.net/#/upload-playlist|12,00
-    Uni Stream|https://uni-stream.org/pt-br/upload-playlist|12,00`,
-  'Smarters': `
-    IPTV Smarters Lite|https://iptvsmartersplus.com/pt-Br/playlists?type=list|12,00
-    IPTV Smarters Player|https://player.ps/pt/upload-playlist|12,00
-    IPTV Smarters Player Pro|https://iptvsmartersplus.com/pt-Br/login|12,00
-    IPTV Smarters Plus|https://iptvsmartersplus.com/pt-Br/login|12,00
-    Smarters IPTV Player|https://smartersiptvplayer.com/playlists|12,00
-    Smarters IPTV Pro|https://smartersproapp.com/playlists|12,00
-    Smarters Max|https://www.smartersmax.com/pt-Br/login|12,00
-    Smarters Player Lite|https://smarterstech.com/pt-Br/login|12,00
-    XP IPTV Pro|https://xpiptvpro.com/login|12,00`,
+const APPS = [["Promoção do mês", "miro", "8,00", "https://miroplayer.com/#/playlist", "p3_256_577.jpg"], ["Promoção do mês", "ora", "8,00", "https://oraplayer.eu/Authentication", "p3_472_33.jpg"], ["Promoção do mês", "os", "8,00", "https://osplayer.com/#/playlist", "p3_472_576.jpg"], ["Diversos", "assist plus", "12,00", "https://smartcpp.com/#/upload-playlist", "p4_243_585.jpg"], ["Diversos", "9xtream 4k", "12,00", "https://9xtream4k.com/manage/", "p4_243_36.jpg"], ["Diversos", "bay tv", "12,00", "https://cms.bayip.tv/my-tv?mac=", "p4_464_36.jpg"], ["Diversos", "box player", "12,00", "https://boxplayer.io/#/upload-playlist", "p4_464_584.jpg"], ["Diversos", "brasil", "", "https://brasiliptv.me/#/upload-playlist", "p4_684_36.jpg"], ["Diversos", "cap", "12,00", "https://capplayer.com/login", "p4_684_584.jpg"], ["Diversos", "clouddy", "20,00", "https://console.clouddy.online/user/auth/login", "p4_903_36.jpg"], ["Diversos", "core", "12,00", "https://coreplayer.io/#/upload-playlist", "p4_903_584.jpg"], ["Diversos", "cr7", "12,00", "https://cr7player.com/device/login", "p4_1123_36.jpg"], ["Diversos", "dreamtv", "12,00", "https://dreamtv.life/#/upload-playlist", "p4_1123_584.jpg"], ["Diversos", "duplecast", "20,00", "https://duplecast.com/plugin/duplecast/device_login", "p4_1343_36.jpg"], ["Diversos", "easy", "12,00", "https://easyplayer.io/#/upload-playlist", "p4_1343_584.jpg"], ["Diversos", "enzo", "12,00", "https://enzoplayer.com/login", "p4_1561_36.jpg"], ["Diversos", "epic", "12,00", "https://epic-play.cc/upload-playlist", "p4_1781_36.jpg"], ["Diversos", "flix pro", "12,00", "https://www.flixproplayer.com/pt-Br/playlists?type=list", "p4_1781_584.jpg"], ["Diversos", "focox", "12,00", "https://appacesso.com/#/upload-playlist", "p4_2001_36.jpg"], ["Diversos", "fun", "12,00", "https://funplays.app/#/upload-playlist", "p4_2001_584.jpg"], ["Diversos", "galax", "12,00", "https://smartcpp.com/#/upload-playlist", "p4_2220_36.jpg"], ["Diversos", "hd", "12,00", "https://hdplayer.live/#/upload-playlist", "p4_2220_584.jpg"], ["Diversos", "hq", "12,00", "https://hqplayertv.com/device/login", "p4_2440_36.jpg"], ["Diversos", "ib player pro", "", "https://iboplayer.pro/manage-playlists/login/?callback_url=%2Fmanage-playlists%2Flist", "p4_2660_36.jpg"], ["Diversos", "ib player pro", "", "https://iboplayer.pro/manage-playlists/login/?callback_url=%2Fmanage-playlists%2Flist", "p4_2660_584.jpg"], ["Diversos", "ibo", "12,00", "https://ibo-app.com/device/login", "p4_2881_36.jpg"], ["Diversos", "ibo smarters", "12,00", "https://ibosmartersplayer.com/playlist", "p4_2881_584.jpg"], ["Diversos", "ibo vpn", "12,00", "https://iptviboplayer.com/device/login", "p4_3100_36.jpg"], ["Diversos", "lazer", "12,00", "https://appacesso.com/#/upload-playlist", "p4_3320_36.jpg"], ["Diversos", "lumina", "12,00", "https://luminaplayer.com/#/upload-playlist", "p4_3320_584.jpg"], ["Diversos", "magig", "12,00", "https://magicplayerclientes.com/#/upload-playlist", "p4_3541_36.jpg"], ["Diversos", "messytv", "12,00", "https://messitvplayer.com/device/login", "p4_3541_584.jpg"], ["Diversos", "orion", "12,00", "https://orionplay.pro/#/upload-playlist", "p4_3761_36.jpg"], ["Diversos", "playsim", "12,00", "https://appplaysim.com/#/upload-playlist", "p4_3761_584.jpg"], ["Diversos", "power", "12,00", "https://powerplaypro.cc/upload-playlist", "p4_3981_36.jpg"], ["Diversos", "prime", "", "https://primeiptv.live/#/upload-playlist", "p4_3981_584.jpg"], ["Diversos", "rivolut", "12,00", "https://rivolutplayer.com/login", "p4_4201_36.jpg"], ["Diversos", "rv", "12,00", "https://rivolutplayer.com/login", "p4_4201_584.jpg"], ["Diversos", "see", "", "https://seeplay.live/#/upload-playlist", "p4_4421_36.jpg"], ["Diversos", "ShameTv", "12,00", "https://shamel.tv/", "p4_4421_584.jpg"], ["Diversos", "set", "29,00", "https://setsysteme.com/set.app", "p4_4641_36.jpg"], ["Diversos", "smartone", "20,00", "https://smartone-iptv.com/plugin/smart_one/main_generate", "p4_4861_36.jpg"], ["Diversos", "ultra", "12,00", "https://ultraplayer.net/#/upload-playlist", "p4_5081_36.jpg"], ["Diversos", "vivo", "12,00", "https://vivo-player.com/playlists", "p4_5081_584.jpg"], ["Diversos", "vu player pro", "", "https://vuproplayer.com/login", "p4_5301_36.jpg"], ["Diversos", "vizzion", "12,00", "https://vizzionplay.app/upload-playlist", "p4_5301_584.jpg"], ["Dica de bom app", "vu player pro", "", "https://vuproplayer.com/pt-BR/login?type=list", "p5_235_34.jpg"], ["Dica de bom app", "hot", "19,00", "https://hotplayer.app/upload", "p6_246_100.jpg"], ["Família Ibosol", "abe", "12,00", "https://abeplayertv.com/login", "p7_244_35.jpg"], ["Família Ibosol", "all", "12,00", "https://iptvallplayer.com/login", "p7_244_582.jpg"], ["Família Ibosol", "bob", "12,00", "https://bobplayer.com/login", "p7_457_35.jpg"], ["Família Ibosol", "bob premium", "12,00", "https://bobtvpremium.com/device/login", "p7_457_582.jpg"], ["Família Ibosol", "bob pro", "12,00", "https://bobprotv.com/mylist", "p7_664_35.jpg"], ["Família Ibosol", "duplex tv", "12,00", "https://duplex24.com/mylist", "p7_883_35.jpg"], ["Família Ibosol", "family", "12,00", "https://family4kplayer.com/mylist", "p7_882_582.jpg"], ["Família Ibosol", "flixnet", "12,00", "https://flixnettv.com/login", "p7_1095_35.jpg"], ["Família Ibosol", "hush", "12,00", "https://hushplayer.com/mylist", "p7_1095_582.jpg"], ["Família Ibosol", "ibo", "12,00", "https://iboiptv.com/device/login", "p7_1308_35.jpg"], ["Família Ibosol", "ibo", "12,00", "https://iboiptv.com/device/login", "p7_1308_582.jpg"], ["Família Ibosol", "ibo pro", "12,00", "https://iboiptv.com/device/login", "p7_1521_35.jpg"], ["Família Ibosol", "ibo stb", "12,00", "https://ibostb.com/login", "p7_1521_582.jpg"], ["Família Ibosol", "ibosol", "12,00", "https://ibosol.org/mylist", "p7_1735_35.jpg"], ["Família Ibosol", "iboss", "12,00", "https://ibossiptv.com/mylist", "p7_1953_35.jpg"], ["Família Ibosol", "ibox", "12,00", "https://iboxxiptv.com/login", "p7_1953_582.jpg"], ["Família Ibosol", "king4k", "12,00", "https://king4kplayer.com/mylist", "p7_2166_35.jpg"], ["Família Ibosol", "ktn", "12,00", "https://ktnplayer.com/login", "p7_2166_582.jpg"], ["Família Ibosol", "mac", "12,00", "https://mactvplayer.com/login", "p7_2379_35.jpg"], ["Família Ibosol", "smartone pro", "12,00", "https://www.smartonepro.com/device/login", "p7_2379_582.jpg"], ["Família Ibosol", "virginia", "12,00", "https://virginia-player.com/device/login", "p7_2588_35.jpg"], ["Família Quick", "big", "12,00", "https://bigplayer.life/#/upload-playlist", "p8_245_36.jpg"], ["Família Quick", "fenix", "12,00", "https://meta-player.app/", "p8_245_584.jpg"], ["Família Quick", "gtv", "12,00", "https://gtvplayer.app/upload", "p8_463_36.jpg"], ["Família Quick", "hero", "12,00", "https://quickplayer.app/#/login", "p8_463_584.jpg"], ["Família Quick", "ninja", "12,00", "https://meta-player.app/", "p8_683_36.jpg"], ["Família Quick", "ninja pro", "12,00", "https://quickplayer.app/#/login", "p8_683_584.jpg"], ["Família Quick", "qplay", "12,00", "https://quickplayer.app/#/login", "p8_903_36.jpg"], ["Família Quick", "quick", "12,00", "https://quickplayer.app/#/login", "p8_903_584.jpg"], ["Família Quick", "quick", "12,00", "https://quickplayer.app/#/login", "p8_1123_36.jpg"], ["Família Quick", "quick plus", "12,00", "https://quickplayer.life/upload", "p8_1343_36.jpg"], ["Família Quick", "quick pro", "12,00", "https://quickpro.life/#/upload-playlist", "p8_1343_584.jpg"], ["Família Multi", "ego", "12,00", "https://app.egoiptv.com/", "p9_239_38.jpg"], ["Família Multi", "flixtra", "12,00", "https://flixtraplayer.com/#/upload-playlist", "p9_239_581.jpg"], ["Família Multi", "hd media", "12,00", "https://hdmediaplayer.org/pt-br/upload-playlist", "p9_460_38.jpg"], ["Família Multi", "ibo premium", "12,00", "https://ibopremium.com/pt-br/upload-playlist", "p9_460_581.jpg"], ["Família Multi", "iptv4k", "12,00", "https://iptv-4k.live/pt-br/upload-playlist", "p9_680_38.jpg"], ["Família Multi", "iptvduplex", "12,00", "https://iptvduplex.com/pt-br/upload-playlist", "p9_680_581.jpg"], ["Família Multi", "iptvplay", "12,00", "https://tiviplayer.io/pt-br/upload-playlist", "p9_900_581.jpg"], ["Família Multi", "iptvplayer", "12,00", "https://i-player.live/pt-br/upload-playlist", "p9_1120_38.jpg"], ["Família Multi", "iptvplayer io", "12,00", "https://iptvplayer.io/pt-br/upload-playlist", "p9_1120_581.jpg"], ["Família Multi", "iptvott", "12,00", "https://simpletv.live/pt-br/upload-playlist", "p9_1341_38.jpg"], ["Família Multi", "iptvplus", "12,00", "https://iptvpluseplayer.live/pt-br/upload-playlist", "p9_1562_38.jpg"], ["Família Multi", "iptvpro", "12,00", "https://iptvproplayer.live/pt-br/upload-playlist", "p9_1562_581.jpg"], ["Família Multi", "iptvstar", "12,00", "https://iptv-star.live/pt-br/upload-playlist", "p9_1782_38.jpg"], ["Família Multi", "iptvstream", "12,00", "https://tiviplayer.io/pt-br/upload-playlist", "p9_1782_581.jpg"], ["Família Multi", "iptvxtream", "12,00", "https://x-players.app/#/home", "p9_2002_38.jpg"], ["Família Multi", "ott plus", "12,00", "https://ottplus.app/pt-br/upload-playlist", "p9_2002_581.jpg"], ["Família Multi", "pro player", "12,00", "https://pro-player.live/pt-br/upload-playlist", "p9_2222_38.jpg"], ["Família Multi", "scandic", "12,00", "https://sciptv.eu/#/upload-playlist", "p9_2442_38.jpg"], ["Família Multi", "smartiptv", "12,00", "https://smart-iptv-player.com/pt-br/upload-playlist", "p9_2442_581.jpg"], ["Família Multi", "smart", "12,00", "https://smart-play.cc/pt-br/upload-playlist", "p9_2663_581.jpg"], ["Família Multi", "stream xtream", "12,00", "https://streamxtream.com/", "p9_2883_38.jpg"], ["Família Multi", "topiptv smarters", "12,00", "https://topiptvsmarts.com/pt-br/upload-playlist", "p9_2883_581.jpg"], ["Família Multi", "tvip", "12,00", "https://tvipplayer.net/#/upload-playlist", "p9_3103_38.jpg"], ["Família Multi", "uni stream", "12,00", "https://uni-stream.org/pt-br/upload-playlist", "p9_3103_581.jpg"], ["Smarters", "smarters max", "12,00", "https://www.smartersmax.com/pt-Br/login", "p10_248_43.jpg"], ["Smarters", "iptvsmarters lite", "12,00", "https://iptvsmartersplus.com/pt-Br/playlists?type=list", "p10_248_586.jpg"], ["Smarters", "iptvsmarters player", "12,00", "https://player.ps/pt/upload-playlist", "p10_461_43.jpg"], ["Smarters", "iptvsmarters player pro", "12,00", "https://iptvsmartersplus.com/pt-Br/login", "p10_461_586.jpg"], ["Smarters", "iptvsmarters plus", "12,00", "https://iptvsmartersplus.com/pt-Br/login", "p10_674_43.jpg"], ["Smarters", "smartersiptv player", "12,00", "https://smartersiptvplayer.com/playlists", "p10_887_43.jpg"], ["Smarters", "smartersiptv pro", "12,00", "https://smartersproapp.com/playlists", "p10_887_586.jpg"], ["Smarters", "smarters player lite", "12,00", "https://smarterstech.com/pt-Br/login", "p10_1103_586.jpg"], ["Smarters", "xpiptv pro", "12,00", "https://xpiptvpro.com/login", "p10_1318_43.jpg"]];
+const SECOES = {
+  'Promoção do mês': ['promo', 'APP´S EM <b>PROMOÇÃO</b> D<b>O MÊS</b>'],
+  'Diversos':        ['dark',  'APP´S - <b>DIVERSOS DÊ A à Z</b>'],
+  'Dica de bom app': ['promo', '<b>DICA DE BOM APP</b>'],
+  'Família Ibosol':  ['promo', 'APP´S - <b>FAMÍLIA IBOSOL</b>'],
+  'Família Quick':   ['dark',  'APP´S - <b>FAMÍLIA QUICK</b>'],
+  'Família Multi':   ['promo', 'APP´S - <b>FAMÍLIA MULTI</b>'],
+  'Smarters':        ['dark',  'APP´S - <b>SMARTERS</b>'],
 };
 
 (() => {
@@ -214,64 +133,47 @@ const APPS = {
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
-const hue = s => [...s].reduce((h,c) => (h*31 + c.charCodeAt(0)) % 360, 7);
 const waLink = nome => `https://wa.me/${WHATS_NUM}?text=${encodeURIComponent('Olá! Quero ativar a licença do app ' + nome)}`;
+const ARR = '<svg viewBox="0 0 30 20"><path d="M3 2l8 8-8 8M15 2l8 8-8 8" fill="none" stroke="#ff5a1f" stroke-width="4" stroke-linejoin="round"/></svg>';
+const CHEV = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l7 7 7-7M5 12l7 7 7-7"/></svg>';
 
-const list = [];
-for (const [fam, txt] of Object.entries(APPS)) {
-  for (const line of txt.trim().split('\n')) {
-    const [nome, link='', preco='', logo=''] = line.split('|').map(s => s.trim());
-    if (nome) list.push({ nome, link, preco, logo, fam, key: norm(nome) });
-  }
-}
-
-const fams = ['Todos', ...Object.keys(APPS)];
-let fam = 'Todos';
-$('#chips').innerHTML = fams.map(f => `<button type="button" aria-pressed="${f==='Todos'}">${esc(f)}</button>`).join('');
-$('#chips').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return;
-  fam = b.textContent;
-  [...$('#chips').children].forEach(x => x.setAttribute('aria-pressed', x === b));
-  render();
-});
+const list = APPS.map(([fam, nome, preco, link, img]) => ({ fam, nome, preco, link, img, key: norm(nome) }));
 
 function hl(nome, q) {
   if (!q) return esc(nome);
-  // destaca a parte do nome que bate com a pesquisa (ignorando espaços/acentos)
   const map = []; let flat = '';
-  [...nome].forEach((ch, i) => { const n = norm(ch); for (const c of n) { flat += c; map.push(i); } });
+  [...nome].forEach((ch, i) => { for (const c of norm(ch)) { flat += c; map.push(i); } });
   const at = flat.indexOf(q); if (at < 0) return esc(nome);
   const a = map[at], b = map[at + q.length - 1] + 1;
   return esc(nome.slice(0,a)) + '<mark>' + esc(nome.slice(a,b)) + '</mark>' + esc(nome.slice(b));
 }
 
-function card(a, q) {
-  const logo = a.logo
-    ? `<img src="img/${esc(a.logo)}" alt="" loading="lazy">`
-    : `<span style="color:hsl(${hue(a.nome)} 90% 65%)">${esc(a.nome.replace(/^(iptv|ibo)\s*/i,'').slice(0,2) || a.nome.slice(0,2))}</span>`;
-  return `<article class="app">
-    <div class="logo">${logo}</div>
-    <div class="info">
-      <div class="name" title="${esc(a.nome)}">${hl(a.nome, q)}</div>
-      <div class="fam">${esc(a.fam)}</div>
-      <div class="row">
-        ${a.preco ? `<span class="price">R$ ${esc(a.preco)}</span>` : ''}
-        ${a.link ? `<a class="btn pl" href="${esc(a.link)}" target="_blank" rel="noopener">add playlist</a>` : ''}
-      </div>
-      <a class="btn at" href="${waLink(a.nome)}" target="_blank" rel="noopener">ativar licença</a>
-    </div>
-  </article>`;
-}
+const card = (a, q) => `<div class="card">
+  <div class="lg"><img src="img/site/${esc(a.img)}" alt="${esc(a.nome)}" loading="lazy"></div>
+  <div class="info">
+    <a class="tag" href="${waLink(a.nome)}" target="_blank" rel="noopener" title="Ativar ${esc(a.nome)}">${hl(a.nome, q)}</a>
+    <a class="pl${a.link ? '' : ' off'}" href="${esc(a.link || '#')}" target="_blank" rel="noopener">${ARR}<span>add playlist</span></a>
+  </div>
+  <div class="price">${a.preco ? 'R$ ' + esc(a.preco) : ''}</div>
+</div>`;
 
 function render() {
-  const raw = $('#q').value.trim();
-  const q = norm(raw);
+  const raw = $('#q').value.trim(), q = norm(raw);
   $('#clear').style.display = raw ? 'block' : 'none';
-  const res = list.filter(a => (fam === 'Todos' || a.fam === fam) && (!q || a.key.includes(q)))
-    .sort((x, y) => q ? (x.key.startsWith(q) ? 0 : 1) - (y.key.startsWith(q) ? 0 : 1) || x.nome.localeCompare(y.nome) : 0);
-  $('#grid').innerHTML = res.map(a => card(a, q)).join('');
-  $('#count').textContent = res.length + (res.length === 1 ? ' app encontrado' : ' apps encontrados');
-  $('#empty').style.display = res.length ? 'none' : 'block';
+  const res = list.filter(a => !q || a.key.includes(q));
+  let html = '', n = 0;
+  for (const [fam, [cls, titulo]] of Object.entries(SECOES)) {
+    const itens = res.filter(a => a.fam === fam);
+    if (!itens.length) continue;
+    if (q) itens.sort((x, y) => (x.key.startsWith(q) ? 0 : 1) - (y.key.startsWith(q) ? 0 : 1));
+    html += `<section class="sec ${cls}"><div class="bf" style="left:38%;top:18px">BLACK FRIDAY</div><div class="wrap">
+      <div class="head"><h2>${titulo}</h2>${CHEV}<a class="at" href="https://wa.me/message/MPNGIP76CLNRF1" target="_blank" rel="noopener">ativar licença</a></div>
+      <div class="grid">${itens.map(a => card(a, q)).join('')}</div></div></section>`;
+    n += itens.length;
+  }
+  $('#list').innerHTML = html;
+  $('#count').textContent = q ? (n + (n === 1 ? ' app encontrado' : ' apps encontrados')) : '';
+  $('#empty').style.display = n ? 'none' : 'block';
   $('#emptyWa').href = raw ? waLink(raw) : 'https://wa.me/message/MPNGIP76CLNRF1';
   const u = new URL(location.href);
   raw ? u.searchParams.set('q', raw) : u.searchParams.delete('q');
@@ -280,9 +182,9 @@ function render() {
 
 $('#q').value = new URLSearchParams(location.search).get('q') || '';
 $('#q').addEventListener('input', render);
+$('#form').addEventListener('submit', e => { e.preventDefault(); render(); $('#q').blur(); window.scrollTo({ top: $('#list').offsetTop - 110, behavior: 'smooth' }); });
 $('#clear').addEventListener('click', () => { $('#q').value = ''; $('#q').focus(); render(); });
 render();
-if (matchMedia('(hover:hover)').matches) $('#q').focus();
 })();
 </script>
 </body>
