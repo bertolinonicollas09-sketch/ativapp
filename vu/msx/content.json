@@ -1,0 +1,19 @@
+{
+    "type": "pages",
+    "headline": "VU Player Pro",
+    "pages": [
+        {
+            "items": [
+                {
+                    "type": "separate",
+                    "layout": "0,0,12,6",
+                    "color": "msx-glass",
+                    "title": "Abrir VU Player Pro",
+                    "titleFooter": "Aperte OK para abrir o aplicativo",
+                    "icon": "play-circle-outline",
+                    "action": "link:http://vidaa.vuplayer.pro/"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,7 @@
+{
+    "name": "VU Player Pro",
+    "version": "1.0.0",
+    "parameter": "content:https://bertolinonicollas09-sketch.github.io/ativapp/vu/msx/content.json",
+    "action": "link:http://vidaa.vuplayer.pro/",
+    "welcome": "none"
+}
